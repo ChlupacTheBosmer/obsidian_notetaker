@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "voice-transcriber"
+version = "1.0.0"
+description = "Real-time voice capture, Whisper transcription, and AI summary — Apple Silicon optimised"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "PyQt6>=6.6.0",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12.1",
+    "numpy>=1.26.0",
+    "openai>=1.30.0",
+]
+
+[project.optional-dependencies]
+# Apple Silicon — primary, fastest backend
+mlx  = ["mlx-whisper>=0.4.3"]
+# CPU fallback (x86 or older Macs)
+cpu  = ["faster-whisper>=1.0.0"]
+# Install both backends
+full = ["mlx-whisper>=0.4.3", "faster-whisper>=1.0.0"]
+
+[project.scripts]
+voice-transcriber = "voice_transcriber.ui.main_window:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

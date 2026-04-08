@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# scripts/voice-transcriber — run the app directly without pip install
+# Usage:  ./scripts/voice-transcriber
+#
+# Adds src/ to PYTHONPATH so the package is importable without installation.
+# Preferred launch method after "pip install -e ." is the 'voice-transcriber'
+# console script that setup.sh installs into .venv/bin/.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
+
+VENV_DIR="$PROJECT_ROOT/.venv"
+if [ -d "$VENV_DIR" ]; then
+    source "$VENV_DIR/bin/activate"
+fi
+
+export PYTHONPATH="$PROJECT_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m voice_transcriber "$@"

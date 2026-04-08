@@ -1,0 +1,17 @@
+# Voice Transcriber — Python dependencies
+# GUI framework (replaces tkinter — reliable on macOS)
+PyQt6>=6.6.0
+
+# Primary Whisper backend (Apple Silicon M-series, recommended)
+mlx-whisper>=0.4.3
+
+# Fallback Whisper backend (CPU, slower on M-series)
+faster-whisper>=1.0.0
+
+# Audio recording + WAV I/O
+sounddevice>=0.4.6
+soundfile>=0.12.1
+numpy>=1.26.0
+
+# LLM API client (OpenAI-compatible)
+openai>=1.30.0

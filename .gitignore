@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Credentials — copy config.example.json → config.local.json and fill in yours
+config.local.json
+
+# Audio recordings (large binary files, session-specific)
+recordings/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Whisper model cache (managed by Hugging Face, not the project)
+# (~/.cache/huggingface/ is outside the repo — nothing to ignore here)
